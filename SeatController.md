@@ -48,7 +48,7 @@ Este documento descreve as rotas expostas pelo `SeatController` e os formatos de
 ---
 
 ### 2) Listar assentos disponíveis para compra de passagem
-**GET** `/seat/list-available-for-ticket` 🔎
+**GET** `/seat/list-available-for-ticket` 
 
 **Descrição:** Retorna a lista de assentos disponíveis para compra (com dados do voo e preço).
 
