@@ -53,7 +53,7 @@ dotnet ef database update --project Airline.api
 
 ## Documentação das Rotas da API
 
-- [SeatController](seat-controller-doc)
+- [SeatController](SeatController)
 ---
  
 ## Contribuindo 
