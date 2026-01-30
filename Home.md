@@ -1,4 +1,4 @@
-# Airline API — Wiki Home 🛫
+# Airline API — Wiki Home
 
 **Bem-vindo à wiki da Airline API.** Este é o ponto de entrada para documentação de uso, rotas, execução local e contribuições.
 
