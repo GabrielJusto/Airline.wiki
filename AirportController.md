@@ -26,7 +26,8 @@ Este documento descreve as rotas expostas pelo `AirportController` e os formatos
   "iataCode": "GRU",
   "name": "São Paulo/Guarulhos International Airport",
   "city": "São Paulo",
-  "country": "Brazil"
+  "country": "Brazil",
+  "timeZoneName": "America/Sao_Paulo"
 }
 ```
 
@@ -35,6 +36,7 @@ Este documento descreve as rotas expostas pelo `AirportController` e os formatos
 - `name` (string) - **obrigatório**: nome completo do aeroporto.
 - `city` (string) - **obrigatório**: cidade onde o aeroporto está localizado.
 - `country` (string) - **obrigatório**: país onde o aeroporto está localizado.
+- `timeZoneName` (string) - **obrigatório**: nome da zona horária do aeroporto (ex.: "America/Sao_Paulo", "America/New_York", "Europe/London").
 
 **Respostas possíveis:**
 - `201 Created` — Aeroporto criado com sucesso. (Controller retorna `Results.Created()` sem body adicional.)
@@ -43,6 +45,10 @@ Este documento descreve as rotas expostas pelo `AirportController` e os formatos
 
 **Validações:**
 - `iataCode` — Não pode ser vazio ou nulo. Deve ser único no sistema. Máximo 3 caracteres.
+- `name` — Não pode ser vazio ou nulo.
+- `city` — Não pode ser vazio ou nulo.
+- `country` — Não pode ser vazio ou nulo.
+- `timeZoneName` — Não pode ser vazio ou nulo. Deve ser um identificador válido de zona horária (IANA Time Zone Database).
 
 **Exemplo de resposta de erro (400):**
 ```json
@@ -50,13 +56,16 @@ Este documento descreve as rotas expostas pelo `AirportController` e os formatos
     "errors": [
         "iataCode is required",
         "iataCode must be 3 characters",
-        "iataCode already exists"
+        "iataCode already exists",
+        "timeZoneName is required",
+        "timeZoneName is invalid"
     ]
 }
 ```
 **Notas / Observações:**
 - Todos os campos são obrigatórios.
 - O código IATA deve ser único no sistema.
+- A zona horária deve seguir o padrão IANA (ex.: "America/New_York", "Europe/London", "Asia/Tokyo").
 
 ---
 
@@ -121,4 +130,4 @@ Retorna um array de `AirportListDetailDTO` com o formato:
 **Notas / Observações:**
 - A listagem retorna todos os aeroportos se nenhum filtro for fornecido.
 - Filtros podem ser combinados para resultados mais específicos (ex.: filtrar por cidade AND país).
-- Esta operação é assíncrona.
+
