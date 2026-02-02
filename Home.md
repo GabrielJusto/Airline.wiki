@@ -53,8 +53,9 @@ dotnet ef database update --project Airline.api
 
 ## Documentação das Rotas da API
 
-- [SeatController](SeatController)
 - [AircraftController](AircraftController)
+- [AirportController](AirportController)
+- [SeatController](SeatController)
 ---
  
 ## Contribuindo 
