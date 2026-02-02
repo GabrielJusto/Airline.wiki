@@ -56,6 +56,7 @@ dotnet ef database update --project Airline.api
 - [AircraftController](AircraftController)
 - [AirportController](AirportController)
 - [FlightController](FlightController)
+- [RouteController](RouteController)
 - [SeatController](SeatController)
 ---
  
